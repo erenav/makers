@@ -19,7 +19,7 @@ class PublishStubsCommand extends Command
 
     private Filesystem $filesystem;
 
-    public function __construct(FileSystem $filesystem)
+    public function __construct(Filesystem $filesystem)
     {
         parent::__construct();
 

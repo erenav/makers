@@ -26,6 +26,8 @@ class MakeValueObjectCommand extends MakersCommand
         if ($this->option('cast')) {
             $this->createCast();
         }
+
+        return null;
     }
 
     protected function createCast(): void

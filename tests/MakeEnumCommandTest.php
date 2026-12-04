@@ -1,6 +1,12 @@
 <?php
 
+use Erenav\Makers\Commands\MakeEnumCommand;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
+
+it('overrides the laravel make:enum command', function () {
+    expect(Artisan::all()['make:enum'])->toBeInstanceOf(MakeEnumCommand::class);
+});
 
 it('can make an enum', function () {
     $targetPath = $this->app->basePath('app/Enums');

@@ -19,6 +19,8 @@ class MakeStatesCommand extends MakersCommand
         }
 
         $this->createImplementations();
+
+        return null;
     }
 
     protected function getNameInput(): string

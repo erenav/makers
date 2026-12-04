@@ -6,6 +6,16 @@
 
 Opinionated custom `artisan make` commands for Laravel applications.
 
+## Requirements
+
+| Makers    | Laravel      | PHP        |
+|-----------|--------------|------------|
+| 3.x       | 12.x         | 8.2 – 8.5  |
+| 3.x       | 13.x         | 8.3 – 8.5  |
+| 2.3       | 10.x – 13.x  | 8.2+       |
+| 2.2       | 10.x – 12.x  | 8.2+       |
+| 2.0 – 2.1 | 10.x – 11.x  | 8.2+       |
+
 ## Installation
 
 Install this package via composer using the following command:
@@ -88,8 +98,14 @@ Value objects encapsulate related properties and behavior for a value into a sin
 enhances code clarity, enforce validation, and promote a more object-oriented approach to managing complex data types.
 
 ```bash
-php artisan make:value-object {name}
+php artisan make:value {name}
 ```
+
+```bash
+php artisan make:value {name} {--cast}
+```
+
+The `--cast` option also creates a matching cast class.
 
 ## Note
 
@@ -105,16 +121,30 @@ php artisan makers:publish-stubs
 
 Use the `--force` option to override previously published stubs.
 
+Stubs are published to `stubs/makers` by default. The commands read customised stubs from the same path, which you
+can change with the `publish.path` value in the config file.
+
 You can publish the config file with:
 
 ```bash
 php artisan vendor:publish --tag="makers-config"
 ```
 
+## Upgrading from 2.x to 3.0
+
+- Laravel 12 or 13 is now required.
+- Customised stubs are now read from the publish path (`stubs/makers` by default), not the root `stubs/` directory.
+  If you placed makers stubs directly in `stubs/`, move them to `stubs/makers` (or re-run
+  `php artisan makers:publish-stubs` and re-apply your changes).
+
 ## Testing
 
 ```bash
 composer test
+```
+
+```bash
+composer analyse
 ```
 
 ## Changelog

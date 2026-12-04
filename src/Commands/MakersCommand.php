@@ -15,7 +15,7 @@ abstract class MakersCommand extends GeneratorCommand
     {
         $stub = trim($stub, '/');
 
-        $customStub = $this->laravel->basePath('stubs/' . $stub);
+        $customStub = $this->laravel->basePath(trim(config('makers.publish.path'), '/') . '/' . $stub);
 
         if (file_exists($customStub)) {
             return $customStub;

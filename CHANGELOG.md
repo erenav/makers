@@ -43,3 +43,19 @@ All notable changes to `makers` will be documented in this file.
 ## 2.1.0 - 2024-11-05
 
 - Add make:mixin command
+
+## 2.2.0 - 2025-11-27
+
+- Add Laravel 12 support
+
+## 2.3.0 - 2026-09-05
+
+- Add Laravel 13 support
+
+## 3.0.0 - 2026-12-03
+
+- Drop Laravel 10 and 11 support; require Laravel 12 or 13
+- Custom stubs are now read from the publish path (`makers.publish.path`, default `stubs/makers`) instead of `stubs/`, so stubs published with `makers:publish-stubs` are used and Laravel's own `stubs/enum.stub` no longer overrides `make:enum`
+- Remove the unused `Makers` facade alias
+- Add Larastan static analysis
+- Run CI against Laravel 12 and 13 on PHP 8.2 to 8.5
